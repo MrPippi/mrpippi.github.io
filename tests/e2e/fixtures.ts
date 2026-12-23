@@ -11,7 +11,7 @@ export interface ExternalMocks {
 }
 
 /**
- * 攔截網站在瀏覽器端呼叫的第三方 API（Twitch 開台狀態、天氣），測試結果才不受網路與實際天氣影響。
+ * 攔截網站在瀏覽器端呼叫的第三方 API（Twitch 開台狀態、天氣、流量分析），測試結果才不受網路與實際天氣影響。
  * 要測特定狀態時在 page.goto 之前再呼叫一次（後設定的優先）。
  */
 export async function mockExternalApis(page: Page, mocks: ExternalMocks = {}): Promise<void> {
@@ -19,6 +19,10 @@ export async function mockExternalApis(page: Page, mocks: ExternalMocks = {}): P
 	const cors = { 'access-control-allow-origin': '*' };
 	await page.route('https://decapi.me/twitch/uptime/**', (route) => route.fulfill({ body: twitchUptime, headers: cors }));
 	await page.route('https://decapi.me/twitch/title/**', (route) => route.fulfill({ body: twitchTitle, headers: cors }));
+	// Cloudflare 流量分析：回空的程式。它只收正式網域的資料，從 localhost 送會被 CORS 擋下、在主控台留下錯誤
+	await page.route('https://static.cloudflareinsights.com/**', (route) =>
+		route.fulfill({ contentType: 'text/javascript', body: '', headers: cors }),
+	);
 	// 皮膚頭像：回一張 1×1 的 PNG，不連到外部
 	await page.route('https://crafthead.net/**', (route) =>
 		route.fulfill({

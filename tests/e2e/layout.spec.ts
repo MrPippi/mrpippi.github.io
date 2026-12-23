@@ -73,6 +73,10 @@ test.describe('新手禮包', () => {
 				await page.goto(path);
 				await page.evaluate(() => document.fonts.ready);
 				await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+				// 等滑入動畫結束再量，動畫途中的位置會偏低
+				await page
+					.locator('[data-starter-kit]')
+					.evaluate((el) => Promise.all(el.getAnimations().map((animation) => animation.finished)));
 				const kit = await page.locator('[data-starter-kit]').boundingBox();
 				const controls = await page.locator('.controls').boundingBox();
 				expect(kit && controls).toBeTruthy();
