@@ -1,5 +1,5 @@
 /**
- * 新手禮包：第一次來的訪客會看到一個束口袋，點開拿到幾樣入門物品。打開過就不再出現（localStorage）。
+ * 新手禮包：第一次來的訪客會看到一個束口袋，點開拿到幾樣入門物品。打開或收掉過就不再出現（localStorage）。
  */
 import type { GiveItem } from './commands';
 

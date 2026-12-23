@@ -56,6 +56,37 @@ for (const path of PAGES) {
 	});
 }
 
+test.describe('新手禮包', () => {
+	test.beforeEach(async ({ page }) => {
+		await page.addInitScript(() => {
+			sessionStorage.setItem('keep-starter-kit', '1');
+			localStorage.removeItem('starter-kit');
+		});
+	});
+
+	for (const path of [...PAGES, '/blog/hello-title-screen/']) {
+		test(`${path} 禮包不會蓋住按鈕列，捲到最底時也不會蓋住頁面最後的內容`, async ({ page }) => {
+			const size = page.viewportSize();
+			// 目前的裝置寬度，加上最窄的手機
+			for (const width of [size?.width ?? 0, 320]) {
+				await page.setViewportSize({ width, height: size?.height ?? 720 });
+				await page.goto(path);
+				await page.evaluate(() => document.fonts.ready);
+				await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+				const kit = await page.locator('[data-starter-kit]').boundingBox();
+				const controls = await page.locator('.controls').boundingBox();
+				expect(kit && controls).toBeTruthy();
+				if (!kit || !controls) return;
+				expect(overlaps(kit, controls)).toBe(false);
+				const lastItems = page.locator('.menu .banner, footer a, footer button, footer span');
+				for (const box of await Promise.all((await lastItems.all()).map((el) => el.boundingBox()))) {
+					if (box) expect(overlaps(box, kit)).toBe(false);
+				}
+			}
+		});
+	}
+});
+
 test('標題畫面：版本號與版權不會蓋住選單按鈕', async ({ page }) => {
 	for (const path of ['/', '/en/']) {
 		await page.goto(path);

@@ -322,7 +322,7 @@ test.describe('新手禮包', () => {
 		const kit = page.locator('[data-starter-kit]');
 		await expect(kit).toBeVisible();
 		await expect(kit).toContainText('新手禮包');
-		await kit.click();
+		await kit.locator('[data-kit-open]').click();
 		await expect(kit).toHaveCount(0);
 		await expect(slot(page, 0)).toHaveAttribute('data-tooltip', /地圖/);
 		await expect(slot(page, 4)).toHaveAttribute('data-tooltip', /命名牌/);
@@ -337,6 +337,17 @@ test.describe('新手禮包', () => {
 		await expect(page.locator('[data-starter-kit]')).toBeVisible();
 		await page.goto('/about/');
 		await expect(page.locator('[data-starter-kit]')).toBeVisible();
+	});
+
+	test('按關閉就收掉禮包，不給物品，之後不再出現', async ({ page }) => {
+		await page.goto('/');
+		const kit = page.locator('[data-starter-kit]');
+		await kit.getByRole('button', { name: '不用了，關閉新手禮包' }).click();
+		await expect(kit).toHaveCount(0);
+		await expect(page.locator('[data-hotbar]')).not.toHaveClass(/visible/);
+		await page.goto('/about/');
+		await expect(page.locator('[data-music-toggle]')).toBeVisible();
+		await expect(kit).toHaveCount(0);
 	});
 });
 

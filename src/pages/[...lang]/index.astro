@@ -132,7 +132,8 @@ const version = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'n
 		}
 
 		/* 按鈕列底部 = 文字距底 12px + 文字行高 18px × 1.4 + 間距 8px（按鈕列不在頁尾裡，不能用頁尾的 CSS 變數） */
-		:global(:root:has(.title-screen) .controls) {
+		/* 左下角的新手禮包和按鈕列同一排，一起移 */
+		:global(:root:has(.title-screen) :is(.controls, .starter-kit)) {
 			bottom: calc(12px + 18px * 1.4 + 8px + env(safe-area-inset-bottom));
 		}
 
@@ -141,7 +142,7 @@ const version = new Intl.DateTimeFormat('en-CA', { timeZone: TIME_ZONE, year: 'n
 			padding-bottom: var(--page-bottom-space);
 		}
 
-		:global(body:has([data-hotbar].visible):has(.title-screen) .controls) {
+		:global(body:has([data-hotbar].visible):has(.title-screen) :is(.controls, .starter-kit)) {
 			bottom: calc(var(--page-bottom-space) + 18px * 1.4 + 8px);
 		}
 	}

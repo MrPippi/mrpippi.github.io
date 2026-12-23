@@ -169,6 +169,7 @@ export interface Dictionary {
 		readonly starterKit: string;
 		readonly starterKitHint: string;
 		readonly starterKitOpened: string;
+		readonly starterKitDismiss: string;
 	};
 	/** 附魔地圖上 X 標記的隱藏頁面：寶箱 */
 	readonly treasure: {

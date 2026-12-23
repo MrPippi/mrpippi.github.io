@@ -200,6 +200,7 @@ export const zhTW: Dictionary = {
 		starterKit: '新手禮包',
 		starterKitHint: '點一下打開',
 		starterKitOpened: '你打開了新手禮包！物品都放進物品欄了，點選中的格子就能使用',
+		starterKitDismiss: '不用了，關閉新手禮包',
 	},
 	treasure: {
 		heading: '埋藏的寶藏',

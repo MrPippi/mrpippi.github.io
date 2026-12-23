@@ -547,28 +547,49 @@ img {
 	}
 }
 
-/* 新手禮包（src/lib/starter-kit-anim.ts）：物品欄的位置上方，一個會晃的束口袋，點一下打開 */
+/*
+ * 新手禮包（src/lib/starter-kit-anim.ts）：左下角一個會晃的束口袋，點一下打開，旁邊的 × 收掉。
+ * 和右下角按鈕列同一排、一樣高，用的是頁面底部本來就留給按鈕列的空間，所以不會蓋住內容。
+ */
 .starter-kit {
 	position: fixed;
-	left: 50%;
-	bottom: calc(var(--hotbar-bottom, 12px) + 8px);
-	z-index: 21;
-	display: grid;
-	justify-items: center;
-	gap: 2px;
-	padding: 4px 10px 6px;
-	border: 0;
+	left: 12px;
+	bottom: calc(12px + env(safe-area-inset-bottom));
+	z-index: 10;
+	display: flex;
+	height: 40px;
 	background: rgb(0 0 0 / 0.55);
-	color: var(--text);
-	font: inherit;
-	transform: translateX(-50%);
-	cursor: pointer;
 	animation: kit-in 0.4s ease-out both;
 }
 
+/* 聊天列打開時讓位 */
+body:has([data-chat][data-open]) .starter-kit {
+	visibility: hidden;
+}
+
+.starter-kit button {
+	border: 0;
+	background: none;
+	color: var(--text);
+	cursor: pointer;
+}
+
+.starter-kit .open {
+	display: grid;
+	grid-template-columns: auto auto;
+	align-content: center;
+	align-items: center;
+	column-gap: 8px;
+	padding: 0 4px;
+	font: inherit;
+	line-height: 1.15;
+	text-align: left;
+}
+
 .starter-kit img {
-	width: 48px;
-	height: 48px;
+	grid-row: 1 / 3;
+	width: 32px;
+	height: 32px;
 	animation: kit-wobble 1.6s ease-in-out 0.4s infinite;
 }
 
@@ -578,15 +599,35 @@ img {
 }
 
 .starter-kit .hint {
-	color: var(--text-muted);
+	color: var(--text-dim);
 	font-family: var(--font-ui);
 	font-size: 13px;
 }
 
-.starter-kit:hover,
-.starter-kit:focus-visible {
+.starter-kit .close {
+	width: 24px;
+	padding: 0;
+	color: var(--text-dim);
+	font-size: 18px;
+	line-height: 1;
+}
+
+.starter-kit button:hover,
+.starter-kit button:focus-visible {
 	outline: 2px solid #fff;
 	outline-offset: -2px;
+}
+
+/* 窄螢幕：按鈕列佔掉大半寬度，只留圖示 */
+@media (max-width: 640px) {
+	.starter-kit .open {
+		column-gap: 0;
+	}
+
+	.starter-kit .label,
+	.starter-kit .hint {
+		display: none;
+	}
 }
 
 /* 打開時噴出來的物品（位置由 transform 控制） */
@@ -603,7 +644,7 @@ img {
 @keyframes kit-in {
 	from {
 		opacity: 0;
-		transform: translateX(-50%) translateY(16px);
+		transform: translateY(16px);
 	}
 }
 

@@ -53,6 +53,13 @@ const { heading, title, description, backHref = localizePath('/', lang), backLab
 		padding: 1rem var(--gutter);
 	}
 
+	/* 標題列：天空模糊再壓暗（同原版選單），白雲飄過標題後面時字才看得清楚 */
+	.top {
+		background: rgb(0 0 0 / 0.4);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+	}
+
 	h1 {
 		min-width: 0;
 		margin: 0;

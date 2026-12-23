@@ -1,6 +1,6 @@
 /**
- * 新手禮包的畫面：物品欄上方出現一個晃動的束口袋，點一下打開（原版束口袋倒出物品的聲音），
- * 物品一個個從袋子噴出、飛進物品欄。減少動態效果時袋子不晃、物品直接放進物品欄。
+ * 新手禮包的畫面：左下角（和右下角按鈕列同一排）出現一個晃動的束口袋，點一下打開（原版束口袋倒出物品的聲音），
+ * 物品一個個從袋子噴出、飛進物品欄；不想要的話按旁邊的 × 收掉。減少動態效果時袋子不晃、物品直接放進物品欄。
  */
 import { langFromDocument, t } from '../i18n';
 import { printToChat } from './chat';
@@ -48,14 +48,14 @@ function receive(entry: KitEntry): void {
 	receiveItems(entry.item, entry.count, itemLabel(entry));
 }
 
-async function open(button: HTMLButtonElement): Promise<void> {
+async function open(kit: HTMLElement): Promise<void> {
 	markStarterKitOpened();
 	playBundleOpen();
 	const { inventory } = t(langFromDocument());
 	printToChat(inventory.starterKitOpened);
-	const box = button.getBoundingClientRect();
+	const box = kit.getBoundingClientRect();
 	const from = { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-	button.remove();
+	kit.remove();
 	showHotbar();
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 		STARTER_KIT.forEach(receive);
@@ -77,14 +77,19 @@ async function open(button: HTMLButtonElement): Promise<void> {
 	);
 }
 
-/** 每次進入頁面呼叫：還沒打開過就放一個禮包 */
-export function offerStarterKit(): void {
-	if (starterKitOpened() || document.querySelector('[data-starter-kit]')) return;
+/** 不要禮包：收掉，之後也不再出現（物品還是可以用 /give 拿到） */
+function dismiss(kit: HTMLElement): void {
+	markStarterKitOpened();
+	kit.remove();
+}
+
+/** 打開禮包的按鈕：束口袋圖示與說明文字 */
+function openButton(kit: HTMLElement): HTMLButtonElement {
 	const { inventory } = t(langFromDocument());
 	const button = document.createElement('button');
 	button.type = 'button';
-	button.className = 'starter-kit';
-	button.dataset.starterKit = '';
+	button.className = 'open';
+	button.dataset.kitOpen = '';
 	button.setAttribute('aria-label', `${inventory.starterKit}：${inventory.starterKitHint}`);
 	const icon = document.createElement('img');
 	icon.src = BUNDLE_ICON;
@@ -97,6 +102,26 @@ export function offerStarterKit(): void {
 	hint.className = 'hint';
 	hint.textContent = inventory.starterKitHint;
 	button.append(icon, label, hint);
-	button.addEventListener('click', () => void open(button), { once: true });
-	document.body.append(button);
+	button.addEventListener('click', () => void open(kit), { once: true });
+	return button;
+}
+
+function closeButton(kit: HTMLElement): HTMLButtonElement {
+	const button = document.createElement('button');
+	button.type = 'button';
+	button.className = 'close mc-text';
+	button.textContent = '×';
+	button.setAttribute('aria-label', t(langFromDocument()).inventory.starterKitDismiss);
+	button.addEventListener('click', () => dismiss(kit), { once: true });
+	return button;
+}
+
+/** 每次進入頁面呼叫：還沒打開（或收掉）過就放一個禮包 */
+export function offerStarterKit(): void {
+	if (starterKitOpened() || document.querySelector('[data-starter-kit]')) return;
+	const kit = document.createElement('div');
+	kit.className = 'starter-kit';
+	kit.dataset.starterKit = '';
+	kit.append(openButton(kit), closeButton(kit));
+	document.body.append(kit);
 }

@@ -201,6 +201,7 @@ export const en: Dictionary = {
 		starterKit: 'Starter Kit',
 		starterKitHint: 'Tap to open',
 		starterKitOpened: 'You opened the Starter Kit! The items are in your hotbar: click the selected slot to use one',
+		starterKitDismiss: 'No thanks, close the Starter Kit',
 	},
 	treasure: {
 		heading: 'Buried Treasure',
