@@ -1,36 +1,42 @@
 {
-  "name": "mrpippi.github.io",
-  "type": "module",
-  "version": "0.1.0",
-  "private": true,
-  "engines": {
-    "node": ">=22.12.0"
-  },
-  "scripts": {
-    "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro check && astro build && pagefind --site dist",
-    "preview": "astro preview",
-    "astro": "astro",
-    "test": "vitest run",
-    "test:e2e": "playwright test",
-    "check:links": "node scripts/check-links.mjs",
-    "mc-font": "python scripts/mc-font.py",
-    "ui-font": "python scripts/ui-font.py",
-    "mc-assets": "python scripts/mc-assets.py",
-    "audio": "node scripts/audio.mjs",
-    "fetch-sounds": "node scripts/fetch-sounds.mjs"
-  },
-  "dependencies": {
-    "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.8"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.10",
-    "@playwright/test": "^1.64.0",
-    "pagefind": "^1.5.2",
-    "typescript": "^6.0.0",
-    "vitest": "^5.0.3"
-  }
+	"name": "mrpippi.github.io",
+	"type": "module",
+	"version": "0.1.0",
+	"private": true,
+	"engines": {
+		"node": ">=22.12.0"
+	},
+	"scripts": {
+		"dev": "astro dev",
+		"check": "astro check",
+		"build": "astro check && astro build && pagefind --site dist",
+		"preview": "astro preview",
+		"astro": "astro",
+		"test": "vitest run",
+		"test:e2e": "playwright test",
+		"check:links": "node scripts/check-links.mjs",
+		"mc-font": "python scripts/mc-font.py",
+		"ui-font": "python scripts/ui-font.py",
+		"mc-assets": "python scripts/mc-assets.py",
+		"audio": "node scripts/audio.mjs",
+		"fetch-sounds": "node scripts/fetch-sounds.mjs"
+	},
+	"dependencies": {
+		"@astrojs/rss": "^4.0.19",
+		"@astrojs/sitemap": "^3.7.4",
+		"astro": "^7.3.8"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.10",
+		"@playwright/test": "^1.64.0",
+		"pagefind": "^1.5.2",
+		"typescript": "^6.0.0",
+		"vitest": "^5.0.3"
+	},
+	"overrides": {
+		"svgo": {
+			"css-select": "^7.0.0",
+			"css-what": "^8.1.0"
+		}
+	}
 }
